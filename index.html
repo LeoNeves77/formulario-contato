@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolutions – Fale Conosco</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header, footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+input.success, textarea.success {
+    border: 2px solid green;
+}
+
+input.error, textarea.error {
+    border: 2px solid red;
+}
+
+span {
+    font-size: 12px;
+    color: red;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #219150;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TechSolutions – Fale Conosco</h1>
+</header>
+
+<div class="container">
+<form id="form">
+
+<label>Nome</label>
+<input type="text" id="nome">
+<span id="erroNome"></span>
+
+<label>E-mail</label>
+<input type="email" id="email">
+<span id="erroEmail"></span>
+
+<label>Telefone</label>
+<input type="text" id="telefone" placeholder="(00) 00000-0000">
+
+<label>Assunto</label>
+<select id="assunto">
+    <option>Suporte</option>
+    <option>Vendas</option>
+    <option>Reclamação</option>
+    <option>Outros</option>
+</select>
+
+<label>Mensagem</label>
+<textarea id="mensagem"></textarea>
+<span id="erroMensagem"></span>
+
+<label>
+<input type="checkbox" id="termos"> Aceito os termos
+</label>
+<span id="erroTermos"></span>
+
+<button type="submit">Enviar</button>
+
+</form>
+</div>
+
+<footer>
+    <p>© 2026 TechSolutions</p>
+</footer>
+
+<script>
+const form = document.getElementById("form");
+
+const nome = document.getElementById("nome");
+const email = document.getElementById("email");
+const telefone = document.getElementById("telefone");
+const mensagem = document.getElementById("mensagem");
+const termos = document.getElementById("termos");
+
+// Máscara telefone
+telefone.addEventListener("input", () => {
+    telefone.value = telefone.value
+        .replace(/\D/g, "")
+        .replace(/^(\d{2})(\d)/g, "($1) $2")
+        .replace(/(\d{5})(\d)/, "$1-$2");
+});
+
+// Validação em tempo real
+nome.addEventListener("input", () => {
+    if (nome.value.length < 3) {
+        erroNome.textContent = "Mínimo 3 caracteres";
+        nome.classList.add("error");
+    } else {
+        erroNome.textContent = "";
+        nome.classList.remove("error");
+        nome.classList.add("success");
+    }
+});
+
+email.addEventListener("input", () => {
+    if (!email.value.includes("@")) {
+        erroEmail.textContent = "E-mail inválido";
+        email.classList.add("error");
+    } else {
+        erroEmail.textContent = "";
+        email.classList.remove("error");
+        email.classList.add("success");
+    }
+});
+
+mensagem.addEventListener("input", () => {
+    if (mensagem.value.length < 10) {
+        erroMensagem.textContent = "Mínimo 10 caracteres";
+        mensagem.classList.add("error");
+    } else {
+        erroMensagem.textContent = "";
+        mensagem.classList.remove("error");
+        mensagem.classList.add("success");
+    }
+});
+
+// Envio do formulário
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!termos.checked) {
+        erroTermos.textContent = "Você precisa aceitar os termos";
+        return;
+    } else {
+        erroTermos.textContent = "";
+    }
+
+    alert("Dados enviados com sucesso!");
+});
+</script>
+
+</body>
+</html>
